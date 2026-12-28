@@ -1,0 +1,22 @@
+package com.eventos.plataforma_eventos_cientificos;
+
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
+public interface ParticipanteRepository extends JpaRepository<Participante, Long> {
+
+    @Query(value = "SELECT * FROM participante", nativeQuery = true)
+    List<Participante> listar();
+
+    @Modifying
+    @Transactional
+    @Query(value = "INSERT INTO participante (nome, email, categoria) "
+                 + "VALUES (:nome, :email, :categoria)", nativeQuery = true)
+    void guardar(@Param("nome") String nome,
+                 @Param("email") String email,
+                 @Param("categoria") String categoria);
+}
