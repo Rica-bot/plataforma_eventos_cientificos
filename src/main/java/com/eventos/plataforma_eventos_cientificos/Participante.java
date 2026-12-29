@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+// é um modelo ou entidade dos participantes cm as variaveis que ele vai tem
 @Entity
 public class Participante {
 

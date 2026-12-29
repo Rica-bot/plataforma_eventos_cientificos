@@ -1,11 +1,12 @@
 package com.eventos.plataforma_eventos_cientificos;
 
 import java.time.LocalDate;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
+// entidade ou molde do evento, com as suas respectivas variaveis
 
 @Entity
 public class Evento {
